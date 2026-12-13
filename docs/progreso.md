@@ -11,7 +11,7 @@ Roadmap de tareas. Se marca `[x]` cuando la tarea está revisada y commiteada.
 
 ## Fase 1 — Núcleo
 
-- [ ] 1. `config.properties` y `ConfigReader` (los `-D` tienen prioridad sobre el archivo)
+- [x] 1. `config.properties` y `ConfigReader` (los `-D` tienen prioridad sobre el archivo)
 - [ ] 2. Enum `BrowserType`
 - [ ] 3. `DriverFactory` con `ThreadLocal` (Chrome, Firefox, Edge; headless configurable)
 - [ ] 4. `BasePage` con waits explícitos (click, type, getText, isDisplayed)

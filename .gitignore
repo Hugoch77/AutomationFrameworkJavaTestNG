@@ -8,13 +8,6 @@ release.properties
 # ---- TestNG / Surefire ----
 test-output/
 
-# ---- Logs y reportes generados ----
-*.log
-logs/
-screenshots/
-allure-results/
-allure-report/
-
 # ---- IntelliJ IDEA ----
 .idea/
 *.iml

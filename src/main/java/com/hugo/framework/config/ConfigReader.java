@@ -28,12 +28,12 @@ public final class ConfigReader {
     }
 
     public static String get(String key) {
-        // Prioridad: -D de la terminal > config.properties
+        // Prioridad: -D de la terminal > config.properties. Un valor vacío cuenta como ausente.
         String value = System.getProperty(key);
-        if (value == null) {
+        if (value == null || value.isBlank()) {
             value = FILE_PROPERTIES.getProperty(key);
         }
-        if (value == null) {
+        if (value == null || value.isBlank()) {
             throw new IllegalStateException("Falta la clave de configuración: " + key);
         }
         return value.trim();
