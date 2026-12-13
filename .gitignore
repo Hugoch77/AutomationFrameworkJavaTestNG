@@ -1,0 +1,33 @@
+# ---- Maven ----
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+release.properties
+
+# ---- TestNG / Surefire ----
+test-output/
+
+# ---- Logs y reportes generados ----
+*.log
+logs/
+screenshots/
+allure-results/
+allure-report/
+
+# ---- IntelliJ IDEA ----
+.idea/
+*.iml
+out/
+*.ipr
+*.iws
+
+# ---- Java ----
+*.class
+hs_err_pid*
+replay_pid*
+
+# ---- Sistema operativo ----
+.DS_Store
+Thumbs.db
+desktop.ini
