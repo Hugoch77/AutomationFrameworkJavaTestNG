@@ -10,7 +10,7 @@ public final class ConfigReader {
     private static final Properties FILE_PROPERTIES = loadFile();
 
     private ConfigReader() {
-        // Clase utilitaria: no debe instanciarse
+        // Utility class: Must not be instantiated
     }
 
     private static Properties loadFile() {
