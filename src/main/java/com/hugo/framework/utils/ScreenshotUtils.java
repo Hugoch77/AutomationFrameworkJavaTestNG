@@ -1,0 +1,32 @@
+package com.hugo.framework.utils;
+
+import com.hugo.framework.config.ConfigReader;
+import com.hugo.framework.driver.DriverFactory;
+import org.openqa.selenium.OutputType;
+import org.openqa.selenium.TakesScreenshot;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
+public final class ScreenshotUtils {
+
+    private static final DateTimeFormatter TIMESTAMP = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss_SSS");
+
+    private ScreenshotUtils() {
+        // Utility class: do not instance
+    }
+
+    public static void takeScreenshot(String testName){
+        byte[] image = ((TakesScreenshot) DriverFactory.getDriver()).getScreenshotAs(OutputType.BYTES);
+        String fileName = testName + "_" + LocalDateTime.now().format(TIMESTAMP) + ".png";
+        Path file = Path.of(ConfigReader.get("screenshots.dir"), fileName);
+        try {
+            Files.createDirectories(file.getParent());
+            Files.write(file, image);
+        } catch (IOException e){
+            throw new IllegalStateException("Could not save the screenshot " + file, e);
+        }
+    }
+}

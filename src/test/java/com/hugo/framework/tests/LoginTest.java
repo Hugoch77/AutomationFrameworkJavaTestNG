@@ -32,7 +32,7 @@ public class LoginTest extends BaseTest {
                 .enterUser(USER)
                 .enterPassword(PASS)
                 .clickLogin();
-        Assert.assertEquals(inventoryPage.getTitle(), "Products", "Correct username and password should get you to inventory page");
+        Assert.assertEquals(inventoryPage.getTitle(), "Productsx", "Correct username and password should get you to inventory page");
     }
 
     @Test(dataProvider = "invalidLoginData", groups = {"regression"})
