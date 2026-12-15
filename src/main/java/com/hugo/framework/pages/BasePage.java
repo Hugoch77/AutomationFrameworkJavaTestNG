@@ -19,7 +19,7 @@ public abstract class BasePage {
     protected BasePage() {
         this.driver = DriverFactory.getDriver();
         int timeoutSeconds = Integer.parseInt(ConfigReader.get("explicit.wait.seconds"));
-        this.wait = new WebDriverWait(driver, Duration.ofSeconds(timeoutSeconds));
+        this.wait = new WebDriverWait(this.driver, Duration.ofSeconds(timeoutSeconds));
     }
 
     protected void click(By locator) {
