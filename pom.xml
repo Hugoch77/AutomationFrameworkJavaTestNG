@@ -10,7 +10,7 @@
     <packaging>jar</packaging>
 
     <name>AutomFrame</name>
-    <description>Framework de automatización de UI con Selenium 4, TestNG y Page Object Model</description>
+    <description>UI Automation framework with Selenium 4, TestNG and Page Object Model</description>
 
     <properties>
         <maven.compiler.release>21</maven.compiler.release>
@@ -19,9 +19,11 @@
 
         <selenium.version>4.55.0</selenium.version>
         <testng.version>7.12.0</testng.version>
+        <jackson.version>2.23.1</jackson.version>
 
         <maven-compiler-plugin.version>3.16.0</maven-compiler-plugin.version>
         <maven-surefire-plugin.version>3.5.6</maven-surefire-plugin.version>
+
         <suite>regression</suite>
     </properties>
 
@@ -37,6 +39,12 @@
             <artifactId>testng</artifactId>
             <version>${testng.version}</version>
             <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
         </dependency>
     </dependencies>
 

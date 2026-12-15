@@ -1,20 +1,32 @@
 package com.hugo.framework.tests;
 
 import com.hugo.framework.base.BaseTest;
+import com.hugo.framework.data.LoginData;
 import com.hugo.framework.pages.InventoryPage;
 import com.hugo.framework.pages.LoginPage;
+import com.hugo.framework.utils.JsonReader;
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
+import java.util.List;
 
 public class LoginTest extends BaseTest {
 
     private static final String USER = "standard_user";
-    private static final String LOCKED_USER = "locked_out_user";
     private static final String PASS = "secret_sauce";
-    private static final String INVALID_PASS = "wrong_password";
+
+    @DataProvider(name = "invalidLoginData")
+    public Object[][] invalidLoginData() {
+        List<LoginData> cases = JsonReader.readList("testdata/invalid-login.json", LoginData.class);
+        Object[][] data = new Object[cases.size()][1];
+        for (int i = 0; i < cases.size(); i++) {
+            data[i][0] = cases.get(i);
+        }
+        return data;
+    }
 
     @Test(groups = {"smoke", "regression"})
-    public void shouldLoginWithValidCredentials(){
+    public void shouldLoginWithValidCredentials() {
         LoginPage loginPage = new LoginPage();
         InventoryPage inventoryPage = loginPage
                 .enterUser(USER)
@@ -23,26 +35,14 @@ public class LoginTest extends BaseTest {
         Assert.assertEquals(inventoryPage.getTitle(), "Products", "Correct username and password should get you to inventory page");
     }
 
-    @Test(groups = {"regression"})
-    public void shouldShowErrorForLockedUser(){
+    @Test(dataProvider = "invalidLoginData", groups = {"regression"})
+    public void shouldShowErrorForInvalidCredentials(LoginData loginData) {
         LoginPage loginPage = new LoginPage();
         String errorMessage = loginPage
-                .enterUser(LOCKED_USER)
-                .enterPassword(PASS)
+                .enterUser(loginData.username())
+                .enterPassword(loginData.password())
                 .clickLoginExpectingError()
                 .getErrorMessage();
-        Assert.assertEquals(errorMessage, "Epic sadface: Sorry, this user has been locked out.", "Locked user should see the lockout error");
-    }
-
-    @Test(groups = {"regression"})
-    public void shouldShowErrorForWrongPassword(){
-        LoginPage loginPage = new LoginPage();
-        String errorMessage = loginPage
-                .enterUser(USER)
-                .enterPassword(INVALID_PASS)
-                .clickLoginExpectingError()
-                .getErrorMessage();
-        Assert.assertEquals(errorMessage, "Epic sadface: Username and password do not match any user in this service", "Wrong username or password " +
-                "should see the not match error");
+        Assert.assertEquals(errorMessage, loginData.expectedError(), "Username: '" + loginData.username() + "' would define the type of error");
     }
 }
