@@ -18,10 +18,10 @@ public final class ScreenshotUtils {
     private static final DateTimeFormatter TIMESTAMP = DateTimeFormatter.ofPattern("yyyyMMdd_HHmmss_SSS");
 
     private ScreenshotUtils() {
-        // Utility class: do not instance
+        // Utility class: must not be instantiated
     }
 
-    public static void takeScreenshot(String testName){
+    public static byte[] takeScreenshot(String testName){
         byte[] image = ((TakesScreenshot) DriverFactory.getDriver()).getScreenshotAs(OutputType.BYTES);
         String fileName = testName + "_" + LocalDateTime.now().format(TIMESTAMP) + ".png";
         Path file = Path.of(ConfigReader.get("screenshots.dir"), fileName);
@@ -32,5 +32,6 @@ public final class ScreenshotUtils {
         } catch (IOException e){
             throw new IllegalStateException("Could not save the screenshot " + file, e);
         }
+        return image;
     }
 }
