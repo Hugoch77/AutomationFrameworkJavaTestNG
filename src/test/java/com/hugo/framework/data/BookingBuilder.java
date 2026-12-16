@@ -31,5 +31,4 @@ public final class BookingBuilder {
         return new Booking(firstname, lastname, totalprice, depositpaid,
                 new BookingDates(checkin.toString(), checkout.toString()), additionalneeds);
     }
-
 }
