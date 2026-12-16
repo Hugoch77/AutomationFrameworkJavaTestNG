@@ -10,6 +10,10 @@ import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.Capabilities;
+import org.openqa.selenium.remote.RemoteWebDriver;
+import java.net.MalformedURLException;
+import java.net.URI;
 import java.util.Map;
 
 public final class DriverFactory {
@@ -21,9 +25,19 @@ public final class DriverFactory {
         // Utility class: Must not be instantiated
     }
 
+    private static WebDriver createRemoteDriver(Capabilities options) {
+        String gridUrl = ConfigReader.get("grid.url");
+        try {
+            return new RemoteWebDriver(URI.create(gridUrl).toURL(), options);
+        } catch (MalformedURLException e) {
+            throw new IllegalStateException("Invalid grid.url: " + gridUrl, e);
+        }
+    }
+
     public static void initDriver(){
         BrowserType browser = BrowserType.fromString(ConfigReader.get("browser"));
         boolean isHeadless = Boolean.parseBoolean(ConfigReader.get("headless"));
+        boolean isRemote = Boolean.parseBoolean(ConfigReader.get("remote"));
         WebDriver driver = switch (browser){
             case CHROME -> {
                 ChromeOptions options = new ChromeOptions();
@@ -34,25 +48,25 @@ public final class DriverFactory {
                 if(isHeadless){
                     options.addArguments("--headless=new");
                 }
-                yield new ChromeDriver(options);
+                yield isRemote ? createRemoteDriver(options) : new ChromeDriver(options);
             }
             case EDGE -> {
                 EdgeOptions options = new EdgeOptions();
                 if(isHeadless){
                     options.addArguments("--headless=new");
                 }
-                yield new EdgeDriver(options);
+                yield isRemote ? createRemoteDriver(options) : new EdgeDriver(options);
             }
             case FIREFOX -> {
                 FirefoxOptions options = new FirefoxOptions();
                 if(isHeadless){
                     options.addArguments("-headless");
                 }
-                yield new FirefoxDriver(options);
+                yield isRemote ? createRemoteDriver(options) : new FirefoxDriver(options);
             }
         };
         DRIVER.set(driver);
-        LOG.info("Browser started: {} (headless={})", browser, isHeadless);
+        LOG.info("Browser started: {} (headless={}, remote={})", browser, isHeadless, isRemote);
     }
 
     public static WebDriver getDriver(){
