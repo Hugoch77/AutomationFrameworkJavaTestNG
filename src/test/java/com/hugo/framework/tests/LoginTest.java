@@ -15,7 +15,7 @@ public class LoginTest extends BaseTest {
     private static final String USER = "standard_user";
     private static final String PASS = "secret_sauce";
 
-    @DataProvider(name = "invalidLoginData")
+    @DataProvider(name = "invalidLoginData", parallel = true)
     public Object[][] invalidLoginData() {
         List<LoginData> cases = JsonReader.readList("testdata/invalid-login.json", LoginData.class);
         Object[][] data = new Object[cases.size()][1];

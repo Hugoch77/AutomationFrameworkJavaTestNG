@@ -16,7 +16,7 @@ public class CheckoutTest extends BaseTest {
     private static final String PASS = "secret_sauce";
     private static final String PRODUCT = "Sauce Labs Backpack";
 
-    @DataProvider(name = "checkoutData")
+    @DataProvider(name = "checkoutData", parallel = true)
     public Object[][] checkoutData() {
         List<CheckoutData> buyers = JsonReader.readList("testdata/checkout-data.json", CheckoutData.class);
         Object[][] data = new Object[buyers.size()][1];
