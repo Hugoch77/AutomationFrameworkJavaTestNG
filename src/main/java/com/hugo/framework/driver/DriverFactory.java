@@ -10,6 +10,7 @@ import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
+import java.util.Map;
 
 public final class DriverFactory {
 
@@ -26,6 +27,10 @@ public final class DriverFactory {
         WebDriver driver = switch (browser){
             case CHROME -> {
                 ChromeOptions options = new ChromeOptions();
+                options.setExperimentalOption("prefs", Map.of(
+                        "credentials_enable_service", false,
+                        "profile.password_manager_enabled", false,
+                        "profile.password_manager_leak_detection", false));
                 if(isHeadless){
                     options.addArguments("--headless=new");
                 }

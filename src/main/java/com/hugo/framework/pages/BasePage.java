@@ -10,6 +10,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
 import java.time.Duration;
+import java.util.List;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -41,6 +42,14 @@ public abstract class BasePage {
     protected String getText(By locator) {
         log.info("Getting the text from {}", locator);
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).getText();
+    }
+
+    protected List<String> getTexts(By locator) {
+        log.info("Getting the texts from {}", locator);
+        return wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(locator))
+                .stream()
+                .map(WebElement::getText)
+                .toList();
     }
 
     protected boolean isDisplayed(By locator) {
