@@ -35,7 +35,3 @@ docs/         # Progreso del proyecto y decisiones de diseño
 # Compilar el proyecto
 mvn clean compile
 ```
-
-## Progreso
-
-Ver [docs/progreso.md](docs/progreso.md) para el roadmap y el estado de cada tarea.
