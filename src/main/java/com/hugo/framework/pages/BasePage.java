@@ -9,9 +9,12 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 
 public abstract class BasePage {
 
+    protected final Logger log = LogManager.getLogger(getClass());
     protected final WebDriver driver;
     protected final WebDriverWait wait;
 
@@ -22,16 +25,19 @@ public abstract class BasePage {
     }
 
     protected void click(By locator) {
+        log.info("Click on {}", locator);
         wait.until(ExpectedConditions.elementToBeClickable(locator)).click();
     }
 
     protected void write(By locator, String text) {
+        log.info("Typing into {}", locator);
         WebElement element = wait.until(ExpectedConditions.visibilityOfElementLocated(locator));
         element.clear();
         element.sendKeys(text);
     }
 
     protected String getText(By locator) {
+        log.info("Getting the text from {}", locator);
         return wait.until(ExpectedConditions.visibilityOfElementLocated(locator)).getText();
     }
 

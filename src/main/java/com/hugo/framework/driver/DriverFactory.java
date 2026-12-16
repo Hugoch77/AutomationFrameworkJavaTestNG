@@ -1,6 +1,8 @@
 package com.hugo.framework.driver;
 
 import com.hugo.framework.config.ConfigReader;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -11,6 +13,7 @@ import org.openqa.selenium.firefox.FirefoxOptions;
 
 public final class DriverFactory {
 
+    private static final Logger LOG = LogManager.getLogger(DriverFactory.class);
     private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
 
     private DriverFactory(){
@@ -44,6 +47,7 @@ public final class DriverFactory {
             }
         };
         DRIVER.set(driver);
+        LOG.info("Browser started: {} (headless={})", browser, isHeadless);
     }
 
     public static WebDriver getDriver(){
@@ -57,6 +61,7 @@ public final class DriverFactory {
     public static void quitDriver(){
         WebDriver driver = DRIVER.get();
         if(driver != null){
+            LOG.info("Closing browser");
             try {
                 driver.quit();
             } finally {

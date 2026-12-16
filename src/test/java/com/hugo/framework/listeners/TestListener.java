@@ -1,13 +1,29 @@
 package com.hugo.framework.listeners;
 
 import com.hugo.framework.utils.ScreenshotUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 
 public class TestListener implements ITestListener {
 
+    private static final Logger LOG = LogManager.getLogger(TestListener.class);
+
+    @Override
+    public void onTestStart(ITestResult result) {
+        LOG.info("START: {}", result.getMethod().getMethodName());
+    }
+
+    @Override
+    public void onTestSuccess(ITestResult result) {
+        LOG.info("PASS: {}", result.getMethod().getMethodName());
+    }
+
     @Override
     public void onTestFailure(ITestResult result) {
-        ScreenshotUtils.takeScreenshot(result.getMethod().getMethodName());
+        String testName = result.getMethod().getMethodName();
+        LOG.error("FAIL: {}", testName, result.getThrowable());
+        ScreenshotUtils.takeScreenshot(testName);
     }
 }
