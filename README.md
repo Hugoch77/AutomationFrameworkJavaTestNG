@@ -2,125 +2,125 @@
 
 [![Tests](https://github.com/Hugoch77/AutomationFrameworkJavaTestNG/actions/workflows/test.yml/badge.svg)](https://github.com/Hugoch77/AutomationFrameworkJavaTestNG/actions/workflows/test.yml)
 
-Framework de automatización de UI y API en Java para practicar buenas prácticas de QA automation.
+UI and API test automation framework in Java, built to practice QA automation best practices.
 
-- **App bajo prueba (UI):** [SauceDemo](https://www.saucedemo.com/)
-- **API bajo prueba:** [Restful-booker](https://restful-booker.herokuapp.com/)
+- **UI under test:** [SauceDemo](https://www.saucedemo.com/)
+- **API under test:** [Restful-booker](https://restful-booker.herokuapp.com/)
 - **Stack:** Java 21, Maven, Selenium 4, TestNG, RestAssured, Allure 3, Log4j2, Docker (Selenium Grid), GitHub Actions
-- **Último reporte de Allure:** https://hugoch77.github.io/AutomationFrameworkJavaTestNG/
+- **Latest Allure report:** https://hugoch77.github.io/AutomationFrameworkJavaTestNG/
 
-## Características
+## Features
 
-- Page Object Model con fluent API y waits explícitos (sin `Thread.sleep` ni implicit waits).
-- `WebDriver` por hilo con `ThreadLocal`: ejecución en paralelo de métodos y de filas de DataProvider.
-- Chrome, Firefox y Edge, en local o en Selenium Grid (`RemoteWebDriver`).
-- Capa de API con RestAssured: cliente por recurso, modelos como records y Test Data Builder.
-- Datos de prueba en JSON con `@DataProvider`.
-- Reintento de tests fallidos (`IRetryAnalyzer` aplicado con `IAnnotationTransformer`).
-- Captura de pantalla en fallos, adjunta al reporte de Allure con los pasos (`@Step`).
-- Configuración en `config.properties`, sobrescribible con `-D`.
-- CI en GitHub Actions y reporte publicado en GitHub Pages.
+- Page Object Model with a fluent API and explicit waits (no `Thread.sleep` or implicit waits).
+- One `WebDriver` per thread with `ThreadLocal`: parallel execution of test methods and DataProvider rows.
+- Chrome, Firefox and Edge, locally or on Selenium Grid (`RemoteWebDriver`).
+- API layer with RestAssured: one client per resource, records as models, and a Test Data Builder.
+- JSON test data with `@DataProvider`.
+- Retry of failed tests (`IRetryAnalyzer` applied through an `IAnnotationTransformer`).
+- Screenshot on failure, attached to the Allure report together with the steps (`@Step`).
+- Configuration in `config.properties`, overridable with `-D`.
+- CI on GitHub Actions, with the report published to GitHub Pages.
 
-## Requisitos
+## Requirements
 
 - JDK 21 (Temurin)
 - Maven 3.9+
-- Google Chrome, Firefox o Edge instalado (para ejecución local)
-- Docker (solo para Selenium Grid)
+- Google Chrome, Firefox or Edge installed (for local runs)
+- Docker (only for Selenium Grid)
 
-## Estructura
+## Project structure
 
 ```
 src/main/java/com/hugo/framework/
-├── api/          # Clientes de API (RestAssured)
-│   └── models/   # Modelos del JSON (records)
-├── config/       # Lectura de configuración (config.properties y -D)
-├── driver/       # Creación y ciclo de vida del WebDriver (local y remoto)
+├── api/          # API clients (RestAssured)
+│   └── models/   # JSON models (records)
+├── config/       # Configuration reader (config.properties and -D)
+├── driver/       # WebDriver creation and lifecycle (local and remote)
 ├── pages/        # Page Objects
-└── utils/        # Utilidades transversales (JSON, capturas)
-src/main/resources/          # config.properties y log4j2.xml
+└── utils/        # Shared utilities (JSON, screenshots)
+src/main/resources/          # config.properties and log4j2.xml
 src/test/java/com/hugo/framework/
-├── base/         # Clase base de los tests de UI (setup/teardown)
-├── data/         # Modelos de datos de prueba y builders
-├── listeners/    # Listeners de TestNG (logs, capturas, reintentos)
-└── tests/        # Tests de UI y API
+├── base/         # Base class for UI tests (setup/teardown)
+├── data/         # Test data models and builders
+├── listeners/    # TestNG listeners (logging, screenshots, retries)
+└── tests/        # UI and API tests
 src/test/resources/
-├── suites/       # Suites TestNG (smoke.xml, regression.xml)
-└── testdata/     # Datos de prueba en JSON
-.github/workflows/  # Pipeline de CI
+├── suites/       # TestNG suites (smoke.xml, regression.xml)
+└── testdata/     # JSON test data
+.github/workflows/  # CI pipeline
 docker-compose.yml  # Selenium Grid (hub + Chrome, Firefox, Edge)
 ```
 
-## Configuración
+## Configuration
 
-Valores por defecto en `src/main/resources/config.properties`. Cualquier clave se puede sobrescribir con `-D<clave>=<valor>`.
+Default values live in `src/main/resources/config.properties`. Any key can be overridden with `-D<key>=<value>`.
 
-| Clave | Por defecto | Descripción |
+| Key | Default | Description |
 |---|---|---|
-| `browser` | `chrome` | `chrome`, `firefox` o `edge` |
-| `headless` | `false` | Navegador sin ventana |
-| `remote` | `false` | Ejecutar en Selenium Grid |
-| `grid.url` | `http://localhost:4444` | Dirección del hub del Grid |
-| `base.url` | `https://www.saucedemo.com/` | URL de la app de UI |
-| `api.base.url` | `https://restful-booker.herokuapp.com` | URL base de la API |
-| `explicit.wait.seconds` | `10` | Tiempo máximo de los waits explícitos |
-| `retry.count` | `1` | Reintentos de un test fallido |
+| `browser` | `chrome` | `chrome`, `firefox` or `edge` |
+| `headless` | `false` | Run the browser without a window |
+| `remote` | `false` | Run on Selenium Grid |
+| `grid.url` | `http://localhost:4444` | Grid hub address |
+| `base.url` | `https://www.saucedemo.com/` | UI application URL |
+| `api.base.url` | `https://restful-booker.herokuapp.com` | API base URL |
+| `explicit.wait.seconds` | `10` | Maximum time for explicit waits |
+| `retry.count` | `1` | Retries for a failed test |
 
-Opciones de ejecución de Maven/TestNG:
+Maven/TestNG run options:
 
-| Propiedad | Por defecto | Descripción |
+| Property | Default | Description |
 |---|---|---|
-| `suite` | `regression` | Suite a ejecutar: `regression` o `smoke` |
-| `threadCount` | `3` (en la suite) | Hilos para los métodos de test |
+| `suite` | `regression` | Suite to run: `regression` or `smoke` |
+| `threadCount` | `3` (set in the suite) | Threads for test methods |
 
-## Comandos
+## Commands
 
 ```bash
-# Compilar el proyecto
+# Compile the project
 mvn clean compile
 
-# Ejecutar la suite de regresión (por defecto)
+# Run the regression suite (default)
 mvn clean test
 
-# Ejecutar la suite smoke, sin ventana
+# Run the smoke suite headless
 mvn clean test -Dsuite=smoke -Dheadless=true
 
-# Elegir navegador y número de hilos
+# Choose the browser and the number of threads
 mvn clean test -Dbrowser=firefox -DthreadCount=2
 ```
 
 ### Selenium Grid
 
 ```bash
-# Levantar el Grid (hub + Chrome, Firefox y Edge)
+# Start the Grid (hub + Chrome, Firefox and Edge nodes)
 docker compose up -d
 
-# Ejecutar en el Grid
+# Run the tests on the Grid
 mvn clean test -Dremote=true -Dbrowser=chrome
 
-# Apagar el Grid
+# Stop the Grid
 docker compose down
 ```
 
-- Panel del Grid: http://localhost:4444/ui
-- Escritorio del nodo de Chrome (noVNC): http://localhost:7900 (contraseña: `secret`)
+- Grid console: http://localhost:4444/ui
+- Chrome node desktop (noVNC): http://localhost:7900 (password: `secret`)
 
-### Reporte de Allure
+### Allure report
 
 ```bash
-# Generar el reporte en target/site/allure-maven-plugin
+# Generate the report in target/site/allure-maven-plugin
 mvn allure:report
 
-# Generar el reporte y abrirlo en el navegador
+# Generate the report and open it in the browser
 mvn allure:serve
 ```
 
-Los resultados se escriben en `target/allure-results`, las capturas de fallos en `target/screenshots` y los logs en `target/logs/automation.log`.
+Results are written to `target/allure-results`, failure screenshots to `target/screenshots` and logs to `target/logs/automation.log`.
 
 ## CI/CD
 
-El workflow `.github/workflows/test.yml` se ejecuta en cada push y pull request a `master`, y a mano desde la pestaña Actions:
+The `.github/workflows/test.yml` workflow runs on every push and pull request to `master`, and manually from the Actions tab:
 
-1. Ejecuta la suite de regresión en headless en `ubuntu-latest`.
-2. Sube `allure-results`, capturas y logs como artifact, aunque fallen los tests.
-3. En los push a `master`, genera el reporte de Allure y lo publica en [GitHub Pages](https://hugoch77.github.io/AutomationFrameworkJavaTestNG/).
+1. Runs the regression suite headless on `ubuntu-latest`.
+2. Uploads `allure-results`, screenshots and logs as an artifact, even when tests fail.
+3. On pushes to `master`, generates the Allure report and publishes it to [GitHub Pages](https://hugoch77.github.io/AutomationFrameworkJavaTestNG/).
