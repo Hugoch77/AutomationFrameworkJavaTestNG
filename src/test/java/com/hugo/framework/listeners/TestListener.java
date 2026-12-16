@@ -1,5 +1,6 @@
 package com.hugo.framework.listeners;
 
+import com.hugo.framework.base.BaseTest;
 import com.hugo.framework.utils.ScreenshotUtils;
 import io.qameta.allure.Allure;
 import io.qameta.allure.AttachmentOptions;
@@ -27,6 +28,9 @@ public class TestListener implements ITestListener {
     public void onTestFailure(ITestResult result) {
         String testName = result.getMethod().getMethodName();
         LOG.error("FAIL: {}", testName, result.getThrowable());
+        if (!(result.getInstance() instanceof BaseTest)) {
+            return;
+        }
         byte[] screenshot = ScreenshotUtils.takeScreenshot(testName);
         Allure.attachment("Screenshot on failure", "image/png", new ByteArrayInputStream(screenshot), AttachmentOptions.withFileExtension(".png"));
     }
